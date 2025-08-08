@@ -1,0 +1,95 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f5f7fa;
+}
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+h1, h2 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 10px;
+}
+h2 {
+  border-bottom: 1px solid #3498db;
+  font-size: 1.4em;
+  margin-top: 30px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 0.9em;
+}
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+th {
+  background-color: #3498db;
+  color: white;
+  position: sticky;
+  top: 0;
+}
+tr:hover {
+  background-color: #f1f8ff;
+}
+.status-completed, .status-completed td {
+  background-color: #e8f5e9;
+}
+.status-failed, .status-failed td {
+  background-color: #ffebee;
+}
+.status-busy, .status-busy td {
+  background-color: #fff8e1;
+}
+.status-no-answer, .status-no-answer td {
+  background-color: #f5f5f5;
+}
+.status-unknown, .status-unknown td {
+  background-color: #e3f2fd;
+}
+.detail-card {
+  background: #f9f9f9;
+  border-left: 4px solid #3498db;
+  padding: 20px;
+  margin-top: 20px;
+  overflow-x: auto;
+}
+.field {
+  display: flex;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+.field label {
+  font-weight: bold;
+  min-width: 200px;
+  padding: 5px 0;
+}
+.field span {
+  flex: 1;
+  padding: 5px 0;
+  word-break: break-all;
+}
+.empty {
+  text-align: center;
+  color: #7f8c8d;
+  font-style: italic;
+  padding: 20px;
+}
+a {
+  color: #3498db;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}

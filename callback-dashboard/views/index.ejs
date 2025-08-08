@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Call Status Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Twilio Callback Dashboard</h1>
+    <p>Capturing all callback parameters</p>
+
+    <% if (records.length === 0) { %>
+      <p class="empty">No call records received yet</p>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th>CallSid</th>
+            <th>Event</th>
+            <th>Status</th>
+            <th>Parameters</th>
+            <th>Received At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% records.forEach(record => { %>
+            <tr class="status-<%= record.CallStatus || record.Status || 'unknown' %>">
+              <td><%= record.CallSid ? record.CallSid.slice(0, 8) + '...' : 'N/A' %></td>
+              <td><%= record.StatusCallbackEvent || 'N/A' %></td>
+              <td><%= record.CallStatus || record.Status || 'N/A' %></td>
+              <td><%= Object.keys(record).filter(k => k !== 'received').length %> params</td>
+              <td><%= record.received %></td>
+              <td>
+                <% if (record.CallSid) { %>
+                  <a href="/details/<%= record.CallSid %>">View Details</a>
+                <% } else { %>
+                  N/A
+                <% } %>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+</body>
+</html>

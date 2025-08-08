@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Callback Details</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Callback Details</h1>
+    <a href="/">&larr; Back to Dashboard</a>
+
+    <% if (record) { %>
+      <div class="detail-card">
+        <h2>All Parameters Received</h2>
+
+        <% Object.keys(record).forEach(key => { %>
+          <% if (key !== 'received') { %>
+            <div class="field">
+              <label><%= key %>:</label>
+              <span>
+                <% if (key === 'RecordingUrl' && record[key] && record[key] !== 'N/A') { %>
+                  <a href="<%= record[key] %>" target="_blank">Listen to Recording</a>
+                <% } else { %>
+                  <%= record[key] || 'N/A' %>
+                <% } %>
+              </span>
+            </div>
+          <% } %>
+        <% }); %>
+
+        <div class="field">
+          <label>Received At:</label>
+          <span><%= record.received %></span>
+        </div>
+      </div>
+    <% } else { %>
+      <p>Record not found</p>
+    <% } %>
+  </div>
+</body>
+</html>
